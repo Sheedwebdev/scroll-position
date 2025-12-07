@@ -2,6 +2,16 @@ import React, { useEffect }  from 'react';
 import styled from 'styled-components';
 
   function ScrollPosition() {
+    useScroll();
+
+    return (
+      <Wrapper>
+        <h1>Scroll to see the scroll position in the console.</h1>
+      </Wrapper>
+    );
+  }
+
+  function useScroll() {
     useEffect(() => {
       function handleScroll() {
         console.log(`X-Position: ${window.scrollX}`, `Y-Position ${window.scrollY}`);
@@ -14,12 +24,6 @@ import styled from 'styled-components';
       }
       
     }, []);
-
-    return (
-      <Wrapper>
-        <h1>Scroll to see the scroll position in the console.</h1>
-      </Wrapper>
-    );
   }
 
   const Wrapper = styled.div`
